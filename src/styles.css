@@ -1,0 +1,510 @@
+/* liquid-tab-nav
+   A tab hanging from the top edge of the page. Stretched: quiet paper.
+   Condensed: liquid glass. The whole tab, shoulders included, is one path
+   re-traced from its live size; fill layers are clipped to it, and the
+   hairline, inner rim and drop shadow are strokes and fills of the same path.
+
+   Theme it with custom properties on .ltn (or any ancestor):
+     --ltn-accent        marker colour (set from the accent prop)
+     --ltn-ink           text colour
+     --ltn-muted         secondary text
+     --ltn-paper         the stretched tab's tone
+     --ltn-glass         the condensed glass tint
+     --ltn-font-mono     the small panel headings
+     --ltn-font-marker   handwriting for "New" marks */
+
+.ltn {
+  --ltn-ink: #111;
+  --ltn-muted: #8f8f8a;
+  --ltn-link: #5c5c5c;
+  --ltn-paper: #efefec;
+  --ltn-glass: rgba(255, 255, 255, 0.42);
+  --ltn-line: rgba(17, 17, 17, 0.05);
+  --ltn-rim: rgba(255, 255, 255, 0);
+  --ltn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ltn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ltn-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ltn-font-marker: "Gochi Hand", "Comic Sans MS", cursive;
+
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--ltn-ink);
+}
+/* Resets carry no weight, so every class below wins over them */
+:where(.ltn) *,
+:where(.ltn) *::before,
+:where(.ltn) *::after { box-sizing: border-box; }
+:where(.ltn) a { color: inherit; text-decoration: none; }
+:where(.ltn) p { margin: 0; }
+:where(.ltn) ul { margin: 0; padding: 0; list-style: none; }
+:where(.ltn) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.ltn-wrap { position: relative; pointer-events: auto; }
+
+/* ---- the tab ---- */
+.ltn-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(var(--ltn-max, 1024px), calc(100vw - 52px));
+  height: 60px;
+  padding: 0 8px 0 20px;
+}
+.ltn-tab[data-compact] {
+  --ltn-line: rgba(17, 17, 17, 0.09);
+  --ltn-rim: rgba(255, 255, 255, 0.95);
+}
+.ltn-shape {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -18px;
+  pointer-events: none;
+}
+.ltn-glass,
+.ltn-paper,
+.ltn-sheen,
+.ltn-glint,
+.ltn-outline { position: absolute; inset: 0; }
+.ltn-outline { overflow: visible; }
+/* Paper sits over the glass while stretched and dissolves away, so the glass
+   seems to condense out of it instead of swapping in. */
+.ltn-paper {
+  background: var(--ltn-paper);
+  transition: opacity 460ms var(--ltn-ease) 120ms;
+}
+.ltn-tab[data-compact] .ltn-paper {
+  opacity: 0;
+  transition-delay: 0ms;
+  transition-duration: 300ms;
+}
+.ltn-glass {
+  background-color: var(--ltn-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
+  backdrop-filter: blur(14px) saturate(1.7) brightness(1.06);
+  transition: background-color 420ms var(--ltn-ease);
+}
+/* Chromium bends the backdrop through an SVG displacement filter, like the
+   edge of a water drop. Everywhere else stays plain frosted glass. */
+.ltn-tab[data-compact][data-refract] .ltn-glass {
+  -webkit-backdrop-filter: url(#ltn-refract) blur(5px) saturate(1.7) brightness(1.08);
+  backdrop-filter: url(#ltn-refract) blur(5px) saturate(1.7) brightness(1.08);
+}
+/* Edges: a hairline just outside the path, a bright rim just inside it */
+.ltn-hairline { stroke: var(--ltn-line); transition: stroke 420ms var(--ltn-ease); }
+.ltn-rim { stroke: var(--ltn-rim); transition: stroke 420ms var(--ltn-ease); }
+/* The shadow lands a beat after the shape: the glass lifts off the page */
+.ltn-drop-shadow { opacity: 0; transition: opacity 380ms var(--ltn-ease); }
+.ltn-drop-contact { fill: rgba(17, 17, 17, 0.07); }
+.ltn-drop-ambient { fill: rgba(17, 17, 17, 0.06); }
+.ltn-tab[data-compact] .ltn-drop-shadow {
+  opacity: 1;
+  transition: opacity 620ms var(--ltn-ease) 160ms;
+}
+/* One specular sweep across the glass as it forms */
+.ltn-glint { overflow: hidden; }
+.ltn-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0));
+  opacity: 0;
+}
+.ltn-tab[data-compact] .ltn-glint::before {
+  animation: ltn-glint 1050ms cubic-bezier(0.35, 0, 0.15, 1) 180ms both;
+}
+@keyframes ltn-glint {
+  0% { transform: translateX(-110%) skewX(-18deg); opacity: 0; }
+  18% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(300%) skewX(-18deg); opacity: 0; }
+}
+/* Light: a soft top-down falloff, and a highlight that follows the cursor */
+.ltn-sheen {
+  opacity: 0;
+  background:
+    radial-gradient(140px circle at var(--ltn-mx, 50%) var(--ltn-my, 50%), rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.35));
+  transition: opacity 420ms var(--ltn-ease);
+}
+.ltn-tab[data-compact] .ltn-sheen { opacity: 0.6; }
+@media (hover: hover) {
+  .ltn-tab[data-compact]:hover .ltn-sheen { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ltn-tab[data-compact] .ltn-glint::before { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ltn-tab[data-compact] { --ltn-glass: #f7f7f5; }
+  .ltn-tab[data-compact] .ltn-glint::before { animation: none; }
+  .ltn-tab[data-compact][data-refract] .ltn-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---- contents of the tab ---- */
+.ltn-brand { flex-shrink: 0; }
+.ltn-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ltn-brand-name { white-space: nowrap; }
+@media (max-width: 639px) {
+  .ltn-brand-name { display: none; }
+}
+
+.ltn-list {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  transform-origin: center;
+  font-size: 14px;
+  color: var(--ltn-link);
+}
+@media (min-width: 768px) {
+  .ltn-list { display: flex; }
+}
+.ltn-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  transition: color 150ms;
+}
+.ltn-item:hover,
+.ltn-item[data-active] { color: var(--ltn-ink); }
+.ltn-item:focus-visible { outline: 2px solid var(--ltn-ink); outline-offset: 2px; border-radius: 10px; }
+.ltn-stroke {
+  position: absolute;
+  left: 10px;
+  bottom: 2px;
+  width: calc(100% - 20px);
+  height: 7px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ltn-right { display: flex; flex-shrink: 0; align-items: center; gap: 6px; }
+.ltn-burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--ltn-ink);
+}
+@media (min-width: 768px) {
+  .ltn-burger { display: none; }
+}
+
+/* Spotlight: point at one item and the rest step back. Dimming is quick;
+   coming back waits a beat, so sweeping across a row never flashes everything
+   back to full ink in between. It dims the item's content, not the item, so
+   entrance animations that leave an inline opacity on the item never fight it. */
+.ltn-spot-item > * { transition: opacity 260ms var(--ltn-ease) 70ms; }
+.ltn-spot:has(.ltn-spot-item:hover) .ltn-spot-item:not(:hover) > *,
+.ltn-spot:has(.ltn-spot-item :focus-visible) .ltn-spot-item:not(:has(:focus-visible)) > * {
+  opacity: 0.36;
+  transition-duration: 140ms;
+  transition-delay: 0ms;
+}
+
+/* ---- the panel under the tab ---- */
+.ltn-drop {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  display: none;
+  padding-top: 12px;
+  translate: -50% 0;
+}
+@media (min-width: 768px) {
+  .ltn-drop { display: block; }
+}
+.ltn-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ltn-ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(17, 17, 17, 0.07),
+    0 2px 4px rgba(17, 17, 17, 0.04),
+    0 24px 48px -12px rgba(17, 17, 17, 0.22);
+}
+.ltn-panel-inner { width: max-content; }
+
+.ltn-mono {
+  font-family: var(--ltn-font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ltn-muted);
+}
+.ltn-marker {
+  font-family: var(--ltn-font-marker);
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--ltn-accent);
+}
+.ltn-truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ltn-ph { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 20px 4px; }
+.ltn-ph-aside { color: #b5b5b0; }
+
+.ltn-row { display: flex; align-items: center; }
+.ltn-row:focus-visible { outline: 2px solid var(--ltn-ink); outline-offset: -2px; }
+/* The row's arrow slides in from the left as the row is chosen */
+.ltn-row-arrow {
+  flex-shrink: 0;
+  color: var(--ltn-ink);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 160ms ease, transform 260ms var(--ltn-spring);
+}
+.ltn-row:hover .ltn-row-arrow,
+.ltn-row:focus-visible .ltn-row-arrow { opacity: 1; transform: none; }
+
+.ltn-rows { padding: 0 8px 8px; }
+.ltn-row--wide { gap: 12px; padding: 11px 12px; border-radius: 12px; }
+.ltn-row-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ltn-row-meta { margin-left: auto; flex-shrink: 0; white-space: nowrap; font-size: 13px; color: var(--ltn-muted); }
+
+.ltn-cards { padding: 8px; }
+.ltn-card { gap: 12px; padding: 8px; border-radius: 14px; }
+.ltn-card .ltn-row-arrow { margin-left: auto; }
+.ltn-glyph {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f2f2f0;
+  color: var(--ltn-ink);
+  transition: transform 300ms var(--ltn-spring), background-color 200ms ease;
+}
+.ltn-row:hover .ltn-glyph { transform: rotate(-6deg) scale(1.06); background-color: #ebebe8; }
+.ltn-card-copy { min-width: 0; }
+.ltn-card-title { display: block; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.ltn-card-text { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--ltn-muted); }
+
+.ltn-grid-wrap { padding: 12px 8px; }
+.ltn-grid-title { padding: 4px 12px 6px; }
+.ltn-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.ltn-grid-link { gap: 4px; padding: 7px 10px; border-radius: 10px; font-size: 13px; }
+
+.ltn-split { display: grid; }
+.ltn-split-right { border-left: 1px solid #efefec; }
+
+.ltn-pf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-top: 1px solid #efefec;
+  background: #fafaf9;
+  font-size: 13px;
+  color: var(--ltn-link);
+}
+/* An underline that draws from the left */
+.ltn-link {
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  font-weight: 500;
+  color: var(--ltn-ink);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 240ms var(--ltn-ease), color 120ms;
+}
+.ltn-link:hover { background-size: 100% 1px; }
+
+.ltn-new {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+.ltn-new > .ltn-marker { position: relative; }
+.ltn-new-ring {
+  position: absolute;
+  left: -4px;
+  top: -7px;
+  width: calc(100% + 8px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---- mobile ---- */
+.ltn-mobile { position: fixed; left: 12px; right: 12px; top: 72px; }
+@media (min-width: 768px) {
+  .ltn-mobile { display: none; }
+}
+.ltn-mpanel {
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.07), 0 24px 48px -12px rgba(17, 17, 17, 0.25);
+}
+.ltn-mhead { padding: 8px 12px 4px; }
+.ltn-mrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.ltn-mrow:active { background: #f5f5f3; }
+.ltn-mrow--strong { font-weight: 500; }
+.ltn-mrow-title { display: flex; min-width: 0; align-items: center; gap: 8px; font-weight: 500; }
+.ltn-mrow-meta { flex-shrink: 0; font-size: 13px; color: var(--ltn-muted); }
+.ltn-mbadge { flex-shrink: 0; font-size: 15px; }
+.ltn-mdivider { height: 1px; margin: 8px 0; background: #efefec; }
+
+/* ---- the call to action ---- */
+.ltn-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 4px 0 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #2b2b2b 0%, #111 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.24),
+    0 6px 16px -4px rgba(0, 0, 0, 0.28);
+  transition: transform 260ms var(--ltn-ease), box-shadow 260ms var(--ltn-ease);
+}
+.ltn-cta, .ltn-cta:hover { color: #fff; }
+.ltn-cta:focus-visible { outline: 2px solid var(--ltn-ink); outline-offset: 2px; }
+/* A highlight that crosses the gloss on hover */
+.ltn-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.ltn-cta-label,
+.ltn-cta-chip { position: relative; z-index: 1; }
+/* Each letter is two stacked copies; hover rolls them up in a wave */
+.ltn-cta-label { display: inline-flex; }
+.ltn-cta-char { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; }
+.ltn-cta-char > span {
+  display: block;
+  transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i) * 11ms);
+}
+.ltn-cta-chip {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #ececea 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: transform 420ms var(--ltn-spring);
+}
+.ltn-cta-dot {
+  fill: var(--ltn-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ltn-breathe 2.6s ease-in-out infinite;
+  transition: transform 220ms var(--ltn-ease);
+}
+@keyframes ltn-breathe {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 0.72; opacity: 0.75; }
+}
+.ltn-cta-arrow {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 200ms var(--ltn-ease);
+}
+@media (hover: hover) {
+  .ltn-cta:hover {
+    transform: translate3d(0, -1px, 0);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.24),
+      0 10px 22px -6px rgba(0, 0, 0, 0.34);
+  }
+  .ltn-cta:hover::after { transform: translateX(110%); transition: transform 750ms cubic-bezier(0.3, 0, 0.2, 1); }
+  .ltn-cta:hover .ltn-cta-char > span { transform: translateY(-100%); }
+  .ltn-cta:hover .ltn-cta-chip { transform: translateX(1px) scale(1.06); }
+  .ltn-cta:hover .ltn-cta-dot { transform: scale(0); }
+  .ltn-cta:hover .ltn-cta-arrow { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms cubic-bezier(0.65, 0, 0.35, 1) 90ms; }
+}
+.ltn-cta:focus-visible .ltn-cta-dot { transform: scale(0); }
+.ltn-cta:focus-visible .ltn-cta-arrow { stroke-dashoffset: 0; }
+.ltn-cta:active { transform: scale(0.97); transition-duration: 90ms; }
+.ltn-cta:active .ltn-cta-chip { transform: scale(0.88); transition-duration: 120ms; }
+
+/* ---- the default mark ---- */
+.ltn-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #111;
+}
+.ltn-mark-frame { position: absolute; inset: 5px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 3px; }
+.ltn-mark-dot { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--ltn-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ltn-row-arrow, .ltn-glyph { transition: opacity 120ms ease; }
+  .ltn-row:hover .ltn-glyph { transform: none; }
+  .ltn-cta, .ltn-cta-chip, .ltn-cta-char > span, .ltn-cta-dot { transition: none; }
+  .ltn-cta-dot { animation: none; }
+  .ltn-cta::after { display: none; }
+  .ltn-cta:hover, .ltn-cta:active, .ltn-cta:hover .ltn-cta-chip, .ltn-cta:hover .ltn-cta-char > span { transform: none; }
+  .ltn-cta-arrow, .ltn-cta:hover .ltn-cta-arrow { transition: stroke-dashoffset 120ms linear; }
+}
