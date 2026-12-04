@@ -1,5 +1,5 @@
 import {
-  LiquidTabNav,
+  Notchbar,
   NewMark,
   PanelCards,
   PanelFooter,
@@ -87,10 +87,10 @@ const items: NavItem[] = [
 export function App() {
   return (
     <>
-      <LiquidTabNav brand={{ name: "Acme" }} items={items} cta={{ label: "Get started", href: "#start" }} />
+      <Notchbar brand={{ name: "Acme" }} items={items} cta={{ label: "Get started", href: "#start" }} />
       <main>
         <header className="demo-hero">
-          <p className="demo-kicker">liquid-tab-nav</p>
+          <p className="demo-kicker">notchbar</p>
           <h1>A navbar that hangs from the top of the page.</h1>
           <p className="demo-lead">Paper while you read the top. Glass once you scroll. Open a menu, then move between them.</p>
         </header>

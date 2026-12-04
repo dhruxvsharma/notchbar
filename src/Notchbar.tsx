@@ -59,7 +59,7 @@ export type NavLinkItem = { label: string; href: string };
 
 export type NavItem = NavMenu | NavLinkItem;
 
-export type LiquidTabNavProps = {
+export type NotchbarProps = {
   brand: {
     name: string;
     href?: string;
@@ -141,7 +141,7 @@ export function NavLink(props: LinkProps) {
 
 /* ---------------------------------------------------------------- the nav */
 
-export function LiquidTabNav({
+export function Notchbar({
   brand,
   items,
   cta,
@@ -151,7 +151,7 @@ export function LiquidTabNav({
   compactAt = 56,
   expandAt = 24,
   className,
-}: LiquidTabNavProps) {
+}: NotchbarProps) {
   const reduced = useReducedMotion() ?? false;
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
@@ -275,8 +275,8 @@ export function LiquidTabNav({
   const onGlassMove = (e: ReactPointerEvent) => {
     if (e.pointerType !== "mouse" || !navRef.current) return;
     const r = navRef.current.getBoundingClientRect();
-    navRef.current.style.setProperty("--ltn-mx", `${e.clientX - r.left + SHOULDER}px`);
-    navRef.current.style.setProperty("--ltn-my", `${e.clientY - r.top}px`);
+    navRef.current.style.setProperty("--nb-mx", `${e.clientX - r.left + SHOULDER}px`);
+    navRef.current.style.setProperty("--nb-my", `${e.clientY - r.top}px`);
   };
 
   const sectionIndex = section === null ? null : items.findIndex((i) => !isMenu(i) && i.href === `#${section}`);
@@ -287,14 +287,14 @@ export function LiquidTabNav({
 
   return (
     <LinkContext.Provider value={linkComponent}>
-      <header className={`ltn${className ? ` ${className}` : ""}`} style={{ "--ltn-accent": accent, "--ltn-max": `${maxWidth}px` } as CSSProperties}>
+      <header className={`nb${className ? ` ${className}` : ""}`} style={{ "--nb-accent": accent, "--nb-max": `${maxWidth}px` } as CSSProperties}>
         <RefractFilter />
-        <div className="ltn-wrap" onPointerLeave={(e) => e.pointerType === "mouse" && closeMenuSoon()}>
+        <div className="nb-wrap" onPointerLeave={(e) => e.pointerType === "mouse" && closeMenuSoon()}>
           <motion.nav
             ref={navRef}
             aria-label="Main"
             data-compact={compact || undefined}
-            className="ltn-tab"
+            className="nb-tab"
             initial={false}
             animate={size ? box : undefined}
             style={{ height }}
@@ -303,23 +303,23 @@ export function LiquidTabNav({
           >
             <TabShape navRef={navRef} />
 
-            <div ref={logoRef} className="ltn-brand">
-              <NavLink href={brand.href ?? "/"} aria-label={brand.label ?? `${brand.name}, home`} className="ltn-brand-link">
+            <div ref={logoRef} className="nb-brand">
+              <NavLink href={brand.href ?? "/"} aria-label={brand.label ?? `${brand.name}, home`} className="nb-brand-link">
                 {brand.mark ?? <Mark />}
-                <span className="ltn-brand-name">{brand.name}</span>
+                <span className="nb-brand-name">{brand.name}</span>
               </NavLink>
             </div>
 
-            <ul ref={listRef} className="ltn-list ltn-spot" onPointerLeave={() => setHover(null)}>
+            <ul ref={listRef} className="nb-list nb-spot" onPointerLeave={() => setHover(null)}>
               {items.map((item, i) => (
-                <li key={item.label} className="ltn-spot-item">
+                <li key={item.label} className="nb-spot-item">
                   {isMenu(item) ? (
                     <button
                       type="button"
                       aria-expanded={open?.index === i}
                       aria-controls={panelId}
                       data-active={open?.index === i || undefined}
-                      className="ltn-item"
+                      className="nb-item"
                       onClick={() => toggleMenu(i)}
                       onPointerEnter={(e) => {
                         if (e.pointerType !== "mouse") return;
@@ -345,7 +345,7 @@ export function LiquidTabNav({
                   ) : (
                     <NavLink
                       href={item.href}
-                      className="ltn-item"
+                      className="nb-item"
                       data-active={sectionIndex === i || undefined}
                       onPointerEnter={() => {
                         setHover(i);
@@ -362,14 +362,14 @@ export function LiquidTabNav({
               ))}
             </ul>
 
-            <div ref={rightRef} className="ltn-right">
+            <div ref={rightRef} className="nb-right">
               {cta && <Cta {...cta} />}
               <button
                 type="button"
                 aria-label={mobile ? "Close menu" : "Open menu"}
                 aria-expanded={mobile}
                 onClick={() => setMobile((m) => !m)}
-                className="ltn-burger"
+                className="nb-burger"
               >
                 <Burger open={mobile} reduced={reduced} />
               </button>
@@ -382,7 +382,7 @@ export function LiquidTabNav({
                 key="menu"
                 id={panelId}
                 onPointerEnter={(e) => e.pointerType === "mouse" && keepMenu()}
-                className="ltn-drop"
+                className="nb-drop"
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                 exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98, filter: "blur(3px)", transition: { duration: 0.16, ease } }}
@@ -400,7 +400,7 @@ export function LiquidTabNav({
             {mobile && (
               <motion.div
                 key="mobile"
-                className="ltn-mobile"
+                className="nb-mobile"
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -4, transition: { duration: 0.14, ease } }}
@@ -471,12 +471,12 @@ function TabShape({ navRef }: { navRef: RefObject<HTMLElement | null> }) {
   }, [navRef]);
 
   return (
-    <span ref={root} aria-hidden className="ltn-shape">
-      <span data-fill className="ltn-glass" />
-      <span data-fill className="ltn-paper" />
-      <span data-fill className="ltn-sheen" />
-      <span data-fill className="ltn-glint" />
-      <svg className="ltn-outline" width="100%" height="100%">
+    <span ref={root} aria-hidden className="nb-shape">
+      <span data-fill className="nb-glass" />
+      <span data-fill className="nb-paper" />
+      <span data-fill className="nb-sheen" />
+      <span data-fill className="nb-glint" />
+      <svg className="nb-outline" width="100%" height="100%">
         <defs>
           <mask id={`${uid}-out`} maskUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="600">
             <rect x="-200" y="-200" width="4000" height="600" fill="#fff" />
@@ -494,11 +494,11 @@ function TabShape({ navRef }: { navRef: RefObject<HTMLElement | null> }) {
         </defs>
         <g mask={`url(#${uid}-out)`}>
           {/* a crisp contact shadow that seats the edge, and a faint wide one for lift */}
-          <path data-shape className="ltn-drop-shadow ltn-drop-contact" filter={`url(#${uid}-contact)`} transform="translate(0 1)" />
-          <path data-shape className="ltn-drop-shadow ltn-drop-ambient" filter={`url(#${uid}-ambient)`} transform="translate(0 6)" />
-          <path data-edge className="ltn-hairline" fill="none" strokeWidth="2" />
+          <path data-shape className="nb-drop-shadow nb-drop-contact" filter={`url(#${uid}-contact)`} transform="translate(0 1)" />
+          <path data-shape className="nb-drop-shadow nb-drop-ambient" filter={`url(#${uid}-ambient)`} transform="translate(0 6)" />
+          <path data-edge className="nb-hairline" fill="none" strokeWidth="2" />
         </g>
-        <path data-edge className="ltn-rim" fill="none" strokeWidth="2" clipPath={`url(#${uid}-in)`} />
+        <path data-edge className="nb-rim" fill="none" strokeWidth="2" clipPath={`url(#${uid}-in)`} />
       </svg>
     </span>
   );
@@ -508,7 +508,7 @@ function TabShape({ navRef }: { navRef: RefObject<HTMLElement | null> }) {
 function RefractFilter() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
-      <filter id="ltn-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <filter id="nb-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="7" result="noise" />
         <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
         <feDisplacementMap in="SourceGraphic" in2="soft" scale="28" xChannelSelector="R" yChannelSelector="G" />
@@ -530,7 +530,7 @@ function Stroke({ show, d, tilt, reduced }: { show: boolean; d: string; tilt: nu
           aria-hidden
           viewBox="0 0 80 8"
           preserveAspectRatio="none"
-          className="ltn-stroke"
+          className="nb-stroke"
           style={{ rotate: tilt }}
           initial={{ opacity: 1 }}
           animate={{ opacity: 1, y: 0 }}
@@ -539,7 +539,7 @@ function Stroke({ show, d, tilt, reduced }: { show: boolean; d: string; tilt: nu
           <motion.path
             d={d}
             fill="none"
-            style={{ stroke: "var(--ltn-accent)" }}
+            style={{ stroke: "var(--nb-accent)" }}
             strokeWidth={1.9}
             strokeLinecap="round"
             initial={{ pathLength: reduced ? 1 : 0 }}
@@ -577,12 +577,12 @@ function MenuPanel({ items, open, reduced, close }: { items: NavItem[]; open: { 
 
   return (
     <motion.div
-      className="ltn-panel"
+      className="nb-panel"
       initial={false}
       animate={{ width, height: h ?? "auto" }}
       transition={reduced ? { duration: 0 } : { type: "spring", duration: 0.42, bounce: 0.16 }}
     >
-      <div ref={inner} className="ltn-panel-inner">
+      <div ref={inner} className="nb-panel-inner">
         <AnimatePresence mode="popLayout" initial={false} custom={shift}>
           <motion.div
             key={open.index}
@@ -618,7 +618,7 @@ const rowIn = (i: number, reduced: boolean) =>
 
 function Arrow() {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="ltn-row-arrow">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden className="nb-row-arrow">
       <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -627,9 +627,9 @@ function Arrow() {
 /** A small mono heading row at the top of a panel, with an optional note on the right */
 export function PanelHeader({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="ltn-ph">
-      <p className="ltn-mono">{title}</p>
-      {aside && <p className="ltn-mono ltn-ph-aside">{aside}</p>}
+    <div className="nb-ph">
+      <p className="nb-mono">{title}</p>
+      {aside && <p className="nb-mono nb-ph-aside">{aside}</p>}
     </div>
   );
 }
@@ -640,15 +640,15 @@ export type PanelRow = { href: string; title: string; meta?: ReactNode; badge?: 
 export function PanelRows({ rows }: { rows: PanelRow[] }) {
   const { close, reduced } = usePanel();
   return (
-    <ul className="ltn-spot ltn-rows">
+    <ul className="nb-spot nb-rows">
       {rows.map((r, i) => (
-        <motion.li key={r.href} className="ltn-spot-item" {...rowIn(i, reduced)}>
-          <NavLink href={r.href} onClick={close} className="ltn-row ltn-row--wide">
-            <span className="ltn-row-title">
-              <span className="ltn-truncate">{r.title}</span>
+        <motion.li key={r.href} className="nb-spot-item" {...rowIn(i, reduced)}>
+          <NavLink href={r.href} onClick={close} className="nb-row nb-row--wide">
+            <span className="nb-row-title">
+              <span className="nb-truncate">{r.title}</span>
               {r.badge}
             </span>
-            {r.meta && <span className="ltn-row-meta">{r.meta}</span>}
+            {r.meta && <span className="nb-row-meta">{r.meta}</span>}
             <Arrow />
           </NavLink>
         </motion.li>
@@ -663,14 +663,14 @@ export type PanelCard = { href: string; title: string; text?: string; icon?: Rea
 export function PanelCards({ items }: { items: PanelCard[] }) {
   const { close, reduced } = usePanel();
   return (
-    <ul className="ltn-spot ltn-cards">
+    <ul className="nb-spot nb-cards">
       {items.map((c, i) => (
-        <motion.li key={c.href} className="ltn-spot-item" {...rowIn(i, reduced)}>
-          <NavLink href={c.href} onClick={close} className="ltn-row ltn-card">
-            {c.icon && <span className="ltn-glyph">{c.icon}</span>}
-            <span className="ltn-card-copy">
-              <span className="ltn-card-title">{c.title}</span>
-              {c.text && <span className="ltn-card-text">{c.text}</span>}
+        <motion.li key={c.href} className="nb-spot-item" {...rowIn(i, reduced)}>
+          <NavLink href={c.href} onClick={close} className="nb-row nb-card">
+            {c.icon && <span className="nb-glyph">{c.icon}</span>}
+            <span className="nb-card-copy">
+              <span className="nb-card-title">{c.title}</span>
+              {c.text && <span className="nb-card-text">{c.text}</span>}
             </span>
             <Arrow />
           </NavLink>
@@ -684,13 +684,13 @@ export function PanelCards({ items }: { items: PanelCard[] }) {
 export function PanelGrid({ title, links }: { title?: ReactNode; links: { href: string; label: string }[] }) {
   const { close, reduced } = usePanel();
   return (
-    <div className="ltn-grid-wrap">
-      {title && <p className="ltn-mono ltn-grid-title">{title}</p>}
-      <ul className="ltn-spot ltn-grid">
+    <div className="nb-grid-wrap">
+      {title && <p className="nb-mono nb-grid-title">{title}</p>}
+      <ul className="nb-spot nb-grid">
         {links.map((l, i) => (
-          <motion.li key={l.href} className="ltn-spot-item" {...rowIn(i * 0.5 + 1, reduced)}>
-            <NavLink href={l.href} onClick={close} className="ltn-row ltn-grid-link">
-              <span className="ltn-truncate">{l.label}</span>
+          <motion.li key={l.href} className="nb-spot-item" {...rowIn(i * 0.5 + 1, reduced)}>
+            <NavLink href={l.href} onClick={close} className="nb-row nb-grid-link">
+              <span className="nb-truncate">{l.label}</span>
               <Arrow />
             </NavLink>
           </motion.li>
@@ -703,23 +703,23 @@ export function PanelGrid({ title, links }: { title?: ReactNode; links: { href: 
 /** Two columns side by side, with a hairline between them */
 export function PanelSplit({ left, right, leftWidth = "17rem" }: { left: ReactNode; right: ReactNode; leftWidth?: string }) {
   return (
-    <div className="ltn-split" style={{ gridTemplateColumns: `${leftWidth} 1fr` }}>
+    <div className="nb-split" style={{ gridTemplateColumns: `${leftWidth} 1fr` }}>
       <div>{left}</div>
-      <div className="ltn-split-right">{right}</div>
+      <div className="nb-split-right">{right}</div>
     </div>
   );
 }
 
 /** A quiet strip along the bottom of a panel */
 export function PanelFooter({ children }: { children: ReactNode }) {
-  return <div className="ltn-pf">{children}</div>;
+  return <div className="nb-pf">{children}</div>;
 }
 
 /** A link with an underline that draws in from the left, for footers */
 export function PanelLink({ href, children }: { href: string; children: ReactNode }) {
   const { close } = usePanel();
   return (
-    <NavLink href={href} onClick={close} className="ltn-link">
+    <NavLink href={href} onClick={close} className="nb-link">
       {children}
     </NavLink>
   );
@@ -729,13 +729,13 @@ export function PanelLink({ href, children }: { href: string; children: ReactNod
 export function NewMark({ label = "New" }: { label?: string }) {
   const { reduced } = usePanel();
   return (
-    <span className="ltn-new">
-      <span className="ltn-marker">{label}</span>
-      <svg aria-hidden viewBox="0 0 60 28" preserveAspectRatio="none" className="ltn-new-ring">
+    <span className="nb-new">
+      <span className="nb-marker">{label}</span>
+      <svg aria-hidden viewBox="0 0 60 28" preserveAspectRatio="none" className="nb-new-ring">
         <motion.path
           d="M44 4.5 C30 1.5 8 3.5 4 13 C0.5 22 22 26.5 38 25 C54 23.5 60 14 53 7.5 C47 2.5 31 2 21 5"
           fill="none"
-          style={{ stroke: "var(--ltn-accent)" }}
+          style={{ stroke: "var(--nb-accent)" }}
           strokeWidth={1.7}
           strokeLinecap="round"
           initial={{ pathLength: reduced ? 1 : 0 }}
@@ -754,30 +754,30 @@ function MobilePanel({ items, close }: { items: NavItem[]; close: () => void }) 
   const links = items.filter((i): i is NavLinkItem => !isMenu(i));
   const bare = items.filter(isMenu).filter((m) => !m.mobile?.length);
   return (
-    <div className="ltn-mpanel">
+    <div className="nb-mpanel">
       {groups.map((g, gi) => (
         <div key={g.label}>
-          {gi > 0 && <div className="ltn-mdivider" />}
-          <p className="ltn-mono ltn-mhead">{g.label}</p>
+          {gi > 0 && <div className="nb-mdivider" />}
+          <p className="nb-mono nb-mhead">{g.label}</p>
           {g.mobile!.map((l) => (
-            <NavLink key={l.href} href={l.href} onClick={close} className="ltn-mrow">
-              <span className="ltn-mrow-title">
-                <span className="ltn-truncate">{l.label}</span>
-                {l.badge && <span className="ltn-marker ltn-mbadge">{l.badge}</span>}
+            <NavLink key={l.href} href={l.href} onClick={close} className="nb-mrow">
+              <span className="nb-mrow-title">
+                <span className="nb-truncate">{l.label}</span>
+                {l.badge && <span className="nb-marker nb-mbadge">{l.badge}</span>}
               </span>
-              {l.meta && <span className="ltn-mrow-meta">{l.meta}</span>}
+              {l.meta && <span className="nb-mrow-meta">{l.meta}</span>}
             </NavLink>
           ))}
         </div>
       ))}
-      {(links.length > 0 || bare.length > 0) && groups.length > 0 && <div className="ltn-mdivider" />}
+      {(links.length > 0 || bare.length > 0) && groups.length > 0 && <div className="nb-mdivider" />}
       {bare.map((m) => (
-        <p key={m.label} className="ltn-mono ltn-mhead">
+        <p key={m.label} className="nb-mono nb-mhead">
           {m.label}
         </p>
       ))}
       {links.map((l) => (
-        <NavLink key={l.href} href={l.href} onClick={close} className="ltn-mrow ltn-mrow--strong">
+        <NavLink key={l.href} href={l.href} onClick={close} className="nb-mrow nb-mrow--strong">
           {l.label}
         </NavLink>
       ))}
@@ -805,19 +805,19 @@ function Burger({ open, reduced }: { open: boolean; reduced: boolean }) {
  */
 function Cta({ label, href }: { label: string; href: string }) {
   return (
-    <NavLink href={href} className="ltn-cta" aria-label={label}>
-      <span className="ltn-cta-label" aria-hidden>
+    <NavLink href={href} className="nb-cta" aria-label={label}>
+      <span className="nb-cta-label" aria-hidden>
         {[...label].map((ch, i) => (
-          <span key={i} className="ltn-cta-char" style={{ "--i": i } as CSSProperties}>
+          <span key={i} className="nb-cta-char" style={{ "--i": i } as CSSProperties}>
             <span>{ch === " " ? " " : ch}</span>
             <span>{ch === " " ? " " : ch}</span>
           </span>
         ))}
       </span>
-      <span className="ltn-cta-chip" aria-hidden>
+      <span className="nb-cta-chip" aria-hidden>
         <svg viewBox="0 0 16 16" width="16" height="16">
-          <circle className="ltn-cta-dot" cx="8" cy="8" r="3.2" />
-          <path className="ltn-cta-arrow" d="M3.5 8h8.6M8.6 4.4 12.2 8l-3.6 3.6" pathLength={1} />
+          <circle className="nb-cta-dot" cx="8" cy="8" r="3.2" />
+          <path className="nb-cta-arrow" d="M3.5 8h8.6M8.6 4.4 12.2 8l-3.6 3.6" pathLength={1} />
         </svg>
       </span>
     </NavLink>
@@ -827,9 +827,9 @@ function Cta({ label, href }: { label: string; href: string }) {
 /** The default brand mark: a whiteboard square with a marker dot */
 export function Mark() {
   return (
-    <span aria-hidden className="ltn-mark">
-      <span className="ltn-mark-frame" />
-      <span className="ltn-mark-dot" />
+    <span aria-hidden className="nb-mark">
+      <span className="nb-mark-frame" />
+      <span className="nb-mark-dot" />
     </span>
   );
 }

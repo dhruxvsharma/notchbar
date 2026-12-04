@@ -1,5 +1,5 @@
 export {
-  LiquidTabNav,
+  Notchbar,
   NavLink,
   usePanel,
   PanelHeader,
@@ -11,9 +11,9 @@ export {
   PanelLink,
   NewMark,
   Mark,
-} from "./LiquidTabNav";
+} from "./Notchbar";
 export type {
-  LiquidTabNavProps,
+  NotchbarProps,
   NavItem,
   NavMenu,
   NavLinkItem,
@@ -21,4 +21,4 @@ export type {
   PanelContext,
   PanelRow,
   PanelCard,
-} from "./LiquidTabNav";
+} from "./Notchbar";

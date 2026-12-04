@@ -1,6 +1,6 @@
-# liquid-tab-nav
+# notchbar
 
-A React navbar shaped like a tab hanging from the top edge of the page.
+A React navbar that hangs from the top edge of the page like a notch, joined to it by curved shoulders.
 
 At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pulls in to a narrower strip of liquid glass that bends whatever passes under it. Scroll back up and it stretches out again with a little overshoot. Menus open one shared panel that changes size between menus and slides its contents the way your pointer moved.
 
@@ -23,7 +23,7 @@ At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pul
 It isn't on npm yet. Install it from GitHub:
 
 ```bash
-npm i github:dhruxvsharma/liquid-tab-nav motion
+npm i github:dhruxvsharma/notchbar motion
 ```
 
 The package builds itself on install. It needs `react` 18 or newer, `react-dom` and [`motion`](https://motion.dev).
@@ -33,12 +33,12 @@ The package builds itself on install. It needs `react` 18 or newer, `react-dom` 
 Import the component and its stylesheet once:
 
 ```tsx
-import { LiquidTabNav, PanelCards, PanelHeader } from "liquid-tab-nav";
-import "liquid-tab-nav/styles.css";
+import { Notchbar, PanelCards, PanelHeader } from "notchbar";
+import "notchbar/styles.css";
 
 export function Header() {
   return (
-    <LiquidTabNav
+    <Notchbar
       brand={{ name: "Acme" }}
       cta={{ label: "Get started", href: "/signup" }}
       items={[
@@ -76,7 +76,7 @@ The build already starts with `"use client"`. To get client-side navigation, pas
 ```tsx
 import Link from "next/link";
 
-<LiquidTabNav linkComponent={Link} brand={{ name: "Acme" }} items={items} />;
+<Notchbar linkComponent={Link} brand={{ name: "Acme" }} items={items} />;
 ```
 
 React Router's `Link` works too. It's given `href`, which React Router reads as `to`, so wrap it if you need to:
@@ -150,16 +150,16 @@ A panel can hold anything. These blocks already match the nav's style and its en
 
 ## Theming
 
-Everything is plain CSS with `ltn-` class names and custom properties. Override them on `.ltn` or on any ancestor:
+Everything is plain CSS with `nb-` class names and custom properties. Override them on `.nb` or on any ancestor:
 
 ```css
-.ltn {
-  --ltn-ink: #111;             /* text */
-  --ltn-muted: #8f8f8a;        /* secondary text */
-  --ltn-paper: #efefec;        /* the tab at the top of the page */
-  --ltn-glass: rgba(255, 255, 255, 0.42); /* the glass tint */
-  --ltn-font-mono: ui-monospace, Menlo, monospace;
-  --ltn-font-marker: "Gochi Hand", "Comic Sans MS", cursive;
+.nb {
+  --nb-ink: #111;             /* text */
+  --nb-muted: #8f8f8a;        /* secondary text */
+  --nb-paper: #efefec;        /* the tab at the top of the page */
+  --nb-glass: rgba(255, 255, 255, 0.42); /* the glass tint */
+  --nb-font-mono: ui-monospace, Menlo, monospace;
+  --nb-font-marker: "Gochi Hand", "Comic Sans MS", cursive;
 }
 ```
 
@@ -172,8 +172,8 @@ The tab, the menus and the motion work in every evergreen browser. The bending g
 ## Run the demo
 
 ```bash
-git clone https://github.com/dhruxvsharma/liquid-tab-nav
-cd liquid-tab-nav
+git clone https://github.com/dhruxvsharma/notchbar
+cd notchbar
 npm install
 npm run demo
 ```
