@@ -20,13 +20,11 @@ At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pul
 
 ## Install
 
-It isn't on npm yet. Install it from GitHub:
-
 ```bash
-npm i github:dhruxvsharma/notchbar motion
+npm i notchbar motion
 ```
 
-The package builds itself on install. It needs `react` 18 or newer, `react-dom` and [`motion`](https://motion.dev).
+It needs `react` 18 or newer, `react-dom` and [`motion`](https://motion.dev).
 
 ## Usage
 
