@@ -17,7 +17,7 @@ const icon = (d: string) => (
   </svg>
 );
 
-const items: NavItem[] = [
+export const items: NavItem[] = [
   {
     label: "Product",
     width: "34rem",
@@ -87,7 +87,7 @@ const items: NavItem[] = [
 export function App() {
   return (
     <>
-      <Notchbar brand={{ name: "Acme" }} items={items} cta={{ label: "Get started", href: "#start" }} />
+      <Notchbar brand={{ name: "notchbar" }} items={items} cta={{ label: "Get started", href: "#start" }} />
       <main>
         <header className="demo-hero">
           <p className="demo-kicker">notchbar</p>

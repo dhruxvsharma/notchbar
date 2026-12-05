@@ -81,6 +81,11 @@ export type NotchbarProps = {
   compactAt?: number;
   /** Scroll distance (px) under which it stretches out again. Defaults to 24. */
   expandAt?: number;
+  /**
+   * "auto" follows the scroll. "paper" or "glass" pins the tab in that state,
+   * for pages that should always show one of them. Defaults to "auto".
+   */
+  state?: "auto" | "paper" | "glass";
   className?: string;
 };
 
@@ -150,11 +155,13 @@ export function Notchbar({
   maxWidth = 1024,
   compactAt = 56,
   expandAt = 24,
+  state = "auto",
   className,
 }: NotchbarProps) {
   const reduced = useReducedMotion() ?? false;
   const { scrollY } = useScroll();
-  const [compact, setCompact] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const compact = state === "auto" ? scrolled : state === "glass";
   const [hover, setHover] = useState<number | null>(null);
   const [section, setSection] = useState<string | null>(null);
   // The open menu and the direction we arrived from (-1 left, 1 right, 0 fresh),
@@ -172,8 +179,8 @@ export function Notchbar({
   // Hysteresis: condense past compactAt, stretch only under expandAt, so slow
   // scrolling near the threshold never makes the tab flutter.
   useMotionValueEvent(scrollY, "change", (v) => {
-    if (!compact && v > compactAt) setCompact(true);
-    else if (compact && v < expandAt) setCompact(false);
+    if (!scrolled && v > compactAt) setScrolled(true);
+    else if (scrolled && v < expandAt) setScrolled(false);
   });
 
   // Secondary motion, once per state change. Height lives in a motion value so
@@ -825,11 +832,23 @@ function Cta({ label, href }: { label: string; href: string }) {
 }
 
 /** The default brand mark: a whiteboard square with a marker dot */
+/** The notchbar mark: a ring with a tilted orbit whose far side fades as it passes behind. */
 export function Mark() {
+  const id = useId().replace(/:/g, "");
   return (
     <span aria-hidden className="nb-mark">
-      <span className="nb-mark-frame" />
-      <span className="nb-mark-dot" />
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <defs>
+          <linearGradient id={`${id}-o`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="0.52" stopColor="#fff" />
+            <stop offset="0.86" stopColor="#fff" stopOpacity="0.08" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0.3" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="12" cy="12" rx="8.9" ry="5" transform="rotate(-40 12 12)" fill="none" stroke={`url(#${id}-o)`} strokeWidth="1.7" />
+        <circle cx="12" cy="12" r="8.9" fill="none" stroke="#fff" strokeWidth="1.8" />
+      </svg>
     </span>
   );
 }

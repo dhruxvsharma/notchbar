@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0b0b0b; }
+body { font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
+.r-stage { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #f3f2ee; }
+/* Each nav is position: fixed; a transformed frame makes that fixed to the frame instead of the window. */
+.r-frame { position: absolute; inset: 0; transform: translateZ(0); pointer-events: none; zoom: var(--z, 1.55); }
+.r-frame > * { pointer-events: auto; }
+
+/* colour for the glass to bend: soft fields of light, crossed by fine lines */
+.r-art {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 640px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 1px, transparent 1px 44px),
+    radial-gradient(60% 90% at 22% 0%, #ff7a45 0%, transparent 62%),
+    radial-gradient(50% 80% at 80% 10%, #ff5c7a 0%, transparent 60%),
+    radial-gradient(55% 75% at 55% 70%, #6f8cff 0%, transparent 65%),
+    radial-gradient(40% 60% at 95% 85%, #ffc46b 0%, transparent 70%),
+    #f6a36a;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+
+.r-lockup { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.r-word { display: flex; align-items: center; gap: 22px; font-size: 84px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+.r-mark .nb-mark { width: 76px; height: 76px; border-radius: 21px; }
+.r-mark .nb-mark svg { width: 66px; height: 66px; }
+.r-line { margin: 18px 0 0; font-size: 24px; letter-spacing: -0.015em; color: #5c5c58; }
+.r-npm {
+  margin-top: 28px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08), 0 1px 2px rgba(17, 17, 17, 0.06);
+  font: 500 19px/1 "JetBrains Mono", ui-monospace, monospace;
+  color: #111;
+}
+
+.r-split { display: grid; grid-template-rows: 1fr 1fr; }
+.r-half { position: relative; overflow: hidden; }
+.r-half--paper { background: #f3f2ee; }
+.r-half--glass .r-art { height: 100%; -webkit-mask-image: none; mask-image: none; }
+.r-tag { position: absolute; left: 56px; bottom: 40px; margin: 0; font: 500 17px/1 "JetBrains Mono", ui-monospace, monospace; color: #8f8f8a; }
+.r-tag--light { color: rgba(255, 255, 255, 0.85); }
+.r-sign { position: absolute; right: 56px; bottom: 34px; display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; color: #fff; }
+.r-mark--sm .nb-mark { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.r-mark--sm .nb-mark svg { width: 30px; height: 30px; }
+
+.r-split .r-frame { --z: 1.45; }
+.r-say { position: absolute; left: 64px; bottom: 44px; margin: 0; font-size: 60px; font-weight: 700; letter-spacing: -0.03em; word-spacing: 0.04em; line-height: 1; color: #111; }
+.r-say--light { color: #fff; }

@@ -4,9 +4,9 @@ A React navbar that hangs from the top edge of the page like a notch, joined to 
 
 At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pulls in to a narrower strip of liquid glass that bends whatever passes under it. Scroll back up and it stretches out again with a little overshoot. Menus open one shared panel that changes size between menus and slides its contents the way your pointer moved.
 
-![The tab at the top of the page, in paper](assets/paper.png)
-![The same tab after scrolling, condensed into glass over a striped band](assets/glass.png)
-![The Product menu open under the tab](assets/menu.png)
+![notchbar in its glass state with the Product menu open, above the notchbar wordmark](assets/notchbar-hero.png)
+
+![The same nav twice: paper at the top of the page, glass once you scroll](assets/notchbar-states.png)
 
 ## What it does
 
@@ -87,7 +87,7 @@ const RouterLink = ({ href, ...rest }) => <Link to={href} {...rest} />;
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `brand` | `{ name, href?, mark?, label? }` | | The logo link on the left. `mark` replaces the default square logo. `label` is the accessible name, which defaults to "*name*, home". |
+| `brand` | `{ name, href?, mark?, label? }` | | The logo link on the left. `mark` replaces the default orbit logo. `label` is the accessible name, which defaults to "*name*, home". |
 | `items` | `NavItem[]` | | The links in the middle, in order. See below. |
 | `cta` | `{ label, href }` | | The button on the right. Leave it out to hide the button. |
 | `linkComponent` | `ElementType` | `"a"` | Your router's link component. |
@@ -95,6 +95,7 @@ const RouterLink = ({ href, ...rest }) => <Link to={href} {...rest} />;
 | `maxWidth` | `number` | `1024` | How wide the tab gets at the top of the page, in px. |
 | `compactAt` | `number` | `56` | How far down (px) the page scrolls before the tab condenses. |
 | `expandAt` | `number` | `24` | How close to the top (px) before it stretches out again. The gap between this and `compactAt` stops it flickering. |
+| `state` | `"auto" \| "paper" \| "glass"` | `"auto"` | `"auto"` follows the scroll. `"paper"` or `"glass"` keeps the tab in that state, for pages that should always show one. |
 | `className` | `string` | | Added to the outer `<header>`. |
 
 ### Items
