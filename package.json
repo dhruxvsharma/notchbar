@@ -3,21 +3,35 @@
   "version": "0.2.0",
   "description": "A React navbar shaped like a tab hanging from the top of the page. Paper at the top, liquid glass once you scroll, with menus that morph between sizes.",
   "license": "MIT",
-  "author": "dhruxvsharma",
+  "author": {
+    "name": "Dhruv Sharma",
+    "url": "https://github.com/dhruxvsharma"
+  },
+  "homepage": "https://notchbar-kappa.vercel.app/",
+  "bugs": {
+    "url": "https://github.com/dhruxvsharma/notchbar/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dhruxvsharma/notchbar.git"
   },
   "keywords": [
-    "notch",
     "react",
     "navbar",
+    "react-navbar",
     "navigation",
-    "liquid glass",
+    "nav",
+    "header",
+    "liquid-glass",
+    "glassmorphism",
+    "notch",
+    "mega-menu",
+    "dropdown-menu",
     "motion",
     "framer-motion",
-    "megamenu",
-    "nextjs"
+    "animation",
+    "nextjs",
+    "react-component"
   ],
   "type": "module",
   "sideEffects": [

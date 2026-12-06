@@ -1,80 +1,103 @@
 # notchbar
 
+**A React navbar that hangs from the top of your page.**
+
+It sits like paper while you read, turns to liquid glass once you scroll, and opens one menu panel that reshapes itself as you move between menus.
+
 [![npm](https://img.shields.io/npm/v/notchbar?color=e5484d&label=npm)](https://www.npmjs.com/package/notchbar)
 [![license](https://img.shields.io/npm/l/notchbar?color=121214)](LICENSE)
 
-**[Live demo](https://notchbar-kappa.vercel.app/)** · [npm](https://www.npmjs.com/package/notchbar) · made by [Dhruv Sharma](https://github.com/dhruxvsharma)
+**[See it live →](https://notchbar-kappa.vercel.app/)**
 
-A React navbar that hangs from the top edge of the page like a notch, joined to it by curved shoulders.
+![notchbar in its glass state with the Product menu open](assets/notchbar-hero.png)
 
-At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pulls in to a narrower strip of liquid glass that bends whatever passes under it. Scroll back up and it stretches out again with a little overshoot. Menus open one shared panel that changes size between menus and slides its contents the way your pointer moved.
+## Why you might like it
 
-![notchbar in its glass state with the Product menu open, above the notchbar wordmark](assets/notchbar-hero.png)
+- **It feels physical.** The tab squashes and stretches as it springs, like it has weight.
+- **Glass that forms, not swaps.** The paper dissolves, a glint sweeps across, and in Chrome the edges bend what passes under them.
+- **One panel for every menu.** It resizes between menus and slides in from the side you came from.
+- **Small touches.** Hand-drawn hover strokes, a breathing dot on the button, "New" circled in marker.
+- **Works for everyone.** Real links and buttons, keyboard support, Escape to close, a phone menu below 768px, and plain fades when someone asks for reduced motion.
 
 ![The same nav twice: paper at the top of the page, glass once you scroll](assets/notchbar-states.png)
 
-## What it does
-
-- **One shape, redrawn live.** The tab and its curved shoulders are a single SVG path traced from the tab's current size. The fill, hairline, inner rim and shadow all follow that path, so nothing comes apart mid-animation.
-- **Squash and stretch.** As the width springs in, the height dips and then settles, so the tab looks like it keeps its volume. The logo and button trail the edges a little and catch up.
-- **Glass that forms.** The paper fades out as the glass forms, a highlight sweeps across it once, and the shadow lands a beat later. In Chromium the backdrop is bent through a displacement filter. Other browsers get plain frosted glass.
-- **Menus that change size.** One panel resizes between menus, and the new content slides in from the side your pointer came from.
-- **Hover that picks one link.** Pointing at a link dims the rest and draws a hand-drawn marker stroke under it. Links that point to a `#section` underline themselves while that section is on screen.
-- **A full phone menu.** Below 768px the links fold into a burger menu, grouped under each menu's heading.
-- **Accessible.** It uses real buttons and links, `aria-expanded` and `aria-controls`, and Escape to close. Focus rings show when you use the keyboard. With reduced motion on, the springs are replaced by plain fades.
-
-## Install
+## Get started
 
 ```bash
 npm i notchbar motion
 ```
 
-It needs `react` 18 or newer, `react-dom` and [`motion`](https://motion.dev).
-
-## Usage
-
-Import the component and its stylesheet once:
-
 ```tsx
-import { Notchbar, PanelCards, PanelHeader } from "notchbar";
+import { Notchbar } from "notchbar";
 import "notchbar/styles.css";
 
 export function Header() {
   return (
     <Notchbar
       brand={{ name: "Acme" }}
-      cta={{ label: "Get started", href: "/signup" }}
       items={[
-        {
-          label: "Product",
-          panel: () => (
-            <>
-              <PanelHeader title="Product" />
-              <PanelCards
-                items={[
-                  { href: "/boards", title: "Boards", text: "Plan the week on one shared surface." },
-                  { href: "/docs", title: "Docs", text: "Specs that stay next to the work." },
-                ]}
-              />
-            </>
-          ),
-          mobile: [
-            { label: "Boards", href: "/boards" },
-            { label: "Docs", href: "/docs" },
-          ],
-        },
-        { label: "Pricing", href: "#pricing" },
+        { label: "Pricing", href: "/pricing" },
+        { label: "Docs", href: "/docs" },
       ]}
+      cta={{ label: "Sign up", href: "/signup" }}
     />
   );
 }
 ```
 
-The nav is `position: fixed`, so give your page some room at the top (about 80px) so it doesn't sit on top of your content.
+That's it. The nav is fixed to the top, so leave about 80px of space above your content.
 
-### Next.js
+Needs React 18 or newer and [motion](https://motion.dev).
 
-The build already starts with `"use client"`. To get client-side navigation, pass your router's link:
+## Add a menu
+
+Give an item a `panel` instead of an `href`, and build the panel from ready-made blocks:
+
+```tsx
+import { Notchbar, PanelHeader, PanelRows, NewMark } from "notchbar";
+
+const items = [
+  {
+    label: "Product",
+    panel: () => (
+      <>
+        <PanelHeader title="Product" />
+        <PanelRows
+          rows={[
+            { href: "/boards", title: "Boards", meta: "Plan" },
+            { href: "/docs", title: "Docs", badge: <NewMark /> },
+          ]}
+        />
+      </>
+    ),
+    // what this menu shows in the phone menu
+    mobile: [
+      { label: "Boards", href: "/boards" },
+      { label: "Docs", href: "/docs" },
+    ],
+  },
+  { label: "Pricing", href: "/pricing" },
+];
+```
+
+A panel can hold anything you like. The blocks just save you the styling:
+
+| Block | What it is |
+|---|---|
+| `PanelHeader` | A small heading row, with an optional note on the right |
+| `PanelRows` | One link per row, with an arrow that slides in on hover |
+| `PanelCards` | Links with an icon, a title and a line of text |
+| `PanelGrid` | A compact two-column grid of short links |
+| `PanelSplit` | Two columns side by side |
+| `PanelFooter` and `PanelLink` | A quiet strip along the bottom, with an underlined link |
+| `NewMark` | "New", circled in marker |
+| `usePanel()` | Gives you `close()` for your own panel content |
+
+Links whose `href` starts with `#` underline themselves while that section is on screen.
+
+## Next.js and React Router
+
+Pass your router's link so navigation stays client-side:
 
 ```tsx
 import Link from "next/link";
@@ -82,30 +105,51 @@ import Link from "next/link";
 <Notchbar linkComponent={Link} brand={{ name: "Acme" }} items={items} />;
 ```
 
-React Router's `Link` works too. It's given `href`, which React Router reads as `to`, so wrap it if you need to:
+The build already includes `"use client"`. For React Router, wrap its `Link` so it reads `href`:
 
 ```tsx
 const RouterLink = ({ href, ...rest }) => <Link to={href} {...rest} />;
 ```
 
+## Make it yours
+
+One prop sets your colour. It tints the hover strokes, the button's dot and every "New":
+
+```tsx
+<Notchbar accent="#2f6bff" ... />
+```
+
+Everything else is plain CSS variables:
+
+```css
+.nb {
+  --nb-ink: #111;                         /* text */
+  --nb-muted: #8f8f8a;                    /* secondary text */
+  --nb-paper: #efefec;                    /* the tab at the top of the page */
+  --nb-glass: rgba(255, 255, 255, 0.42);  /* the glass tint */
+  --nb-font-marker: "Gochi Hand", cursive; /* for the "New" marks */
+}
+```
+
+The nav uses your page's font. "New" marks look best with a handwriting font like [Gochi Hand](https://fonts.google.com/specimen/Gochi+Hand).
+
 ## Props
 
-| Prop | Type | Default | |
-|---|---|---|---|
-| `brand` | `{ name, href?, mark?, label? }` | | The logo link on the left. `mark` replaces the default orbit logo. `label` is the accessible name, which defaults to "*name*, home". |
-| `items` | `NavItem[]` | | The links in the middle, in order. See below. |
-| `cta` | `{ label, href }` | | The button on the right. Leave it out to hide the button. |
-| `linkComponent` | `ElementType` | `"a"` | Your router's link component. |
-| `accent` | `string` | `#e5484d` | The marker colour, used for the hover strokes, the button's dot and "New" marks. |
-| `maxWidth` | `number` | `1024` | How wide the tab gets at the top of the page, in px. |
-| `compactAt` | `number` | `56` | How far down (px) the page scrolls before the tab condenses. |
-| `expandAt` | `number` | `24` | How close to the top (px) before it stretches out again. The gap between this and `compactAt` stops it flickering. |
-| `state` | `"auto" \| "paper" \| "glass"` | `"auto"` | `"auto"` follows the scroll. `"paper"` or `"glass"` keeps the tab in that state, for pages that should always show one. |
-| `className` | `string` | | Added to the outer `<header>`. |
+| Prop | Default | What it does |
+|---|---|---|
+| `brand` | required | `{ name, href?, mark?, label? }`. The logo on the left. `mark` swaps in your own logo. |
+| `items` | required | The links and menus in the middle. |
+| `cta` | none | `{ label, href }`. The button on the right. |
+| `accent` | `#e5484d` | The marker colour. |
+| `state` | `"auto"` | `"auto"` follows the scroll. `"paper"` or `"glass"` pins one look. |
+| `maxWidth` | `1024` | How wide the paper tab gets, in px. |
+| `compactAt` | `56` | How far you scroll (px) before it turns to glass. |
+| `expandAt` | `24` | How close to the top (px) before it stretches back. |
+| `linkComponent` | `"a"` | Your router's link. |
+| `className` | none | Added to the outer `<header>`. |
 
-### Items
-
-An item is either a plain link or a menu.
+<details>
+<summary>Item types</summary>
 
 ```ts
 type NavLinkItem = { label: string; href: string };
@@ -120,79 +164,27 @@ type NavMenu = {
 type MobileLink = { label: string; href: string; meta?: string; badge?: ReactNode };
 ```
 
-A link whose `href` starts with `#` marks itself while that section is on screen.
+</details>
 
-## Panel building blocks
+<details>
+<summary>Browser support</summary>
 
-A panel can hold anything. These blocks already match the nav's style and its entrance animation:
+Everything works in every modern browser. The bending glass uses an SVG filter that only Chromium supports, so Safari and Firefox get clean frosted glass instead. With *reduce transparency* turned on, the glass becomes solid.
 
-| Block | What it is |
-|---|---|
-| `PanelHeader` | A small mono heading row, with an optional note on the right. |
-| `PanelRows` | One link per row, with a note on the right and an arrow that slides in on hover. |
-| `PanelCards` | Links with an icon tile, a title and a line of description. |
-| `PanelGrid` | A compact two-column grid of short links. |
-| `PanelSplit` | Two columns with a hairline between them. |
-| `PanelFooter` | A quiet strip along the bottom. |
-| `PanelLink` | A link with an underline that draws in from the left. Made for the footer. |
-| `NewMark` | "New", circled in marker. |
-| `NavLink` | A plain link that uses your `linkComponent`. |
-| `usePanel()` | Returns `{ close, reduced }` for your own panel content. Call `close` when someone picks a link. |
+</details>
 
-```tsx
-{
-  label: "Resources",
-  width: "40rem",
-  panel: () => (
-    <PanelSplit
-      left={<PanelRows rows={[{ href: "/guides", title: "Guides", meta: "12" }]} />}
-      right={<PanelGrid title="Popular" links={[{ href: "/roadmaps", label: "Roadmaps" }]} />}
-    />
-  ),
-}
-```
-
-## Theming
-
-Everything is plain CSS with `nb-` class names and custom properties. Override them on `.nb` or on any ancestor:
-
-```css
-.nb {
-  --nb-ink: #111;             /* text */
-  --nb-muted: #8f8f8a;        /* secondary text */
-  --nb-paper: #efefec;        /* the tab at the top of the page */
-  --nb-glass: rgba(255, 255, 255, 0.42); /* the glass tint */
-  --nb-font-mono: ui-monospace, Menlo, monospace;
-  --nb-font-marker: "Gochi Hand", "Comic Sans MS", cursive;
-}
-```
-
-The nav takes the font of the page around it. The "New" marks look best with a handwriting font like [Gochi Hand](https://fonts.google.com/specimen/Gochi+Hand).
-
-## Browser support
-
-The tab, the menus and the motion work in every evergreen browser. The bending glass uses an SVG filter inside `backdrop-filter`, which only Chromium supports. Safari and Firefox get frosted glass. When someone has *reduce transparency* turned on, the glass becomes solid.
-
-## Run the demo
-
-The demo site is live at [notchbar-kappa.vercel.app](https://notchbar-kappa.vercel.app/). It shows the nav on two example sites, a tablet and a phone, and every detail running as the real component. To run it yourself:
+## Run the demo locally
 
 ```bash
 git clone https://github.com/dhruxvsharma/notchbar
 cd notchbar
 npm install
-npm run demo        # dev server
-npm run demo:build  # static site in demo/dist
+npm run demo
 ```
 
-## Author
+## Made by
 
-Made by **Dhruv Sharma** ([@dhruxvsharma](https://github.com/dhruxvsharma)).
-
-- X: [@Dhruxvsharma](https://x.com/Dhruxvsharma)
-- LinkedIn: [dhruxvsharma](https://www.linkedin.com/in/dhruxvsharma/)
-- Instagram: [@dhruxvsharma](https://www.instagram.com/dhruxvsharma/)
-- GitHub: [@dhruxvsharma](https://github.com/dhruxvsharma)
+**Dhruv Sharma** · [X](https://x.com/Dhruxvsharma) · [LinkedIn](https://www.linkedin.com/in/dhruxvsharma/) · [Instagram](https://www.instagram.com/dhruxvsharma/) · [GitHub](https://github.com/dhruxvsharma)
 
 If notchbar ends up on your site, I'd love to see it. Tag me on X, or open an issue with a link.
 
