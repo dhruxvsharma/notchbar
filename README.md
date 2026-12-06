@@ -1,5 +1,10 @@
 # notchbar
 
+[![npm](https://img.shields.io/npm/v/notchbar?color=e5484d&label=npm)](https://www.npmjs.com/package/notchbar)
+[![license](https://img.shields.io/npm/l/notchbar?color=121214)](LICENSE)
+
+**[Live demo](https://notchbar-kappa.vercel.app/)** · [npm](https://www.npmjs.com/package/notchbar) · made by [Dhruv Sharma](https://github.com/dhruxvsharma)
+
 A React navbar that hangs from the top edge of the page like a notch, joined to it by curved shoulders.
 
 At the top of the page it is wide and quiet, in a paper tone. Scroll, and it pulls in to a narrower strip of liquid glass that bends whatever passes under it. Scroll back up and it stretches out again with a little overshoot. Menus open one shared panel that changes size between menus and slides its contents the way your pointer moved.
@@ -170,13 +175,27 @@ The tab, the menus and the motion work in every evergreen browser. The bending g
 
 ## Run the demo
 
+The demo site is live at [notchbar-kappa.vercel.app](https://notchbar-kappa.vercel.app/). It shows the nav on two example sites, a tablet and a phone, and every detail running as the real component. To run it yourself:
+
 ```bash
 git clone https://github.com/dhruxvsharma/notchbar
 cd notchbar
 npm install
-npm run demo
+npm run demo        # dev server
+npm run demo:build  # static site in demo/dist
 ```
+
+## Author
+
+Made by **Dhruv Sharma** ([@dhruxvsharma](https://github.com/dhruxvsharma)).
+
+- X: [@Dhruxvsharma](https://x.com/Dhruxvsharma)
+- LinkedIn: [dhruxvsharma](https://www.linkedin.com/in/dhruxvsharma/)
+- Instagram: [@dhruxvsharma](https://www.instagram.com/dhruxvsharma/)
+- GitHub: [@dhruxvsharma](https://github.com/dhruxvsharma)
+
+If notchbar ends up on your site, I'd love to see it. Tag me on X, or open an issue with a link.
 
 ## License
 
-MIT
+MIT © Dhruv Sharma
