@@ -22,6 +22,7 @@ import {
   PanelSplit,
   type NavItem,
 } from "../../src";
+import { Analytics } from "@vercel/analytics/react";
 
 const REPO = "https://github.com/dhruxvsharma/notchbar";
 const NPM = "https://www.npmjs.com/package/notchbar";
@@ -1220,6 +1221,7 @@ export function App() {
           </div>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
