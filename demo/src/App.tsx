@@ -118,7 +118,7 @@ export const items: NavItem[] = [
 /* ================================================================ small parts */
 
 /** The nav's own call to action, as a page button: breathing dot, letters that roll, an arrow that draws in. */
-function Cta({ label, href, tone = "ink", ext, onClick }: { label: string; href?: string; tone?: "ink" | "paper"; ext?: boolean; onClick?: () => void }) {
+function Cta({ label, href, tone = "ink", ext, star, onClick }: { label: string; href?: string; tone?: "ink" | "paper"; ext?: boolean; star?: boolean; onClick?: () => void }) {
   const inner = (
     <>
       <span className="nb-cta-label" aria-hidden>
@@ -131,7 +131,14 @@ function Cta({ label, href, tone = "ink", ext, onClick }: { label: string; href?
       </span>
       <span className="nb-cta-chip" aria-hidden>
         <svg viewBox="0 0 16 16" width="16" height="16">
-          <circle className="nb-cta-dot" cx="8" cy="8" r="3.2" />
+          {/* star: Pika Icons, solid (pikaicons.com) */}
+          {star ? (
+            <svg x="0.6" y="0.4" width="14.8" height="14.8" viewBox="0 0 24 24" overflow="visible">
+              <path className="nb-cta-dot" d="M13.54 2.42c-.95-.56-2.13-.56-3.08 0-.51.29-.87.79-1.16 1.3-.3.52-.63 1.21-1.03 2.06l-.02.04c-.28.57-.34.68-.41.77-.11.12-.25.22-.4.29-.1.04-.23.06-.86.15h-.04c-.94.13-1.7.23-2.28.35-.57.13-1.16.31-1.6.7-.82.73-1.18 1.85-.95 2.93.13.58.49 1.07.88 1.51.4.44.96.97 1.64 1.62l.03.03c.46.43.55.53.61.62.08.15.14.31.15.47.01.11-.01.24-.12.87l-.01.04c-.17.92-.31 1.68-.37 2.27s-.07 1.19.17 1.74c.44 1.01 1.39 1.7 2.49 1.81.59.06 1.17-.14 1.71-.38s1.21-.6 2.04-1.05l.04-.02c.56-.3.68-.36.78-.39.17-.03.33-.03.5 0 .1.03.22.09.78.39l.04.02c.82.45 1.5.81 2.04 1.05s1.12.44 1.71.38c1.09-.11 2.05-.8 2.49-1.81.24-.55.23-1.15.17-1.74s-.2-1.35-.37-2.27l-.01-.04c-.11-.63-.13-.76-.12-.87.01-.16.07-.32.15-.47.06-.09.15-.19.61-.62l.03-.03c.68-.65 1.24-1.18 1.64-1.62.39-.44.75-.93.88-1.51.23-1.08-.13-2.2-.95-2.93-.45-.39-1.03-.57-1.6-.7-.58-.12-1.34-.22-2.28-.35h-.04c-.63-.09-.76-.11-.86-.15-.15-.07-.29-.17-.4-.29-.07-.09-.13-.2-.41-.77l-.02-.04c-.4-.85-.73-1.54-1.03-2.06-.3-.51-.65-1.01-1.16-1.3" />
+            </svg>
+          ) : (
+            <circle className="nb-cta-dot" cx="8" cy="8" r="3.2" />
+          )}
           <path className="nb-cta-arrow" d={ext ? "M4.6 11.4 11.2 4.8M6.4 4.6h4.9v4.9" : "M3.5 8h8.6M8.6 4.4 12.2 8l-3.6 3.6"} pathLength={1} />
         </svg>
       </span>
@@ -966,8 +973,18 @@ export function App() {
               Paper while you read, liquid glass once you scroll, and one panel that reshapes itself as you move between menus.
             </motion.p>
             <motion.div className="actions" {...enter(3)}>
-              <Cta label="View on GitHub" href={REPO} ext />
+              <Cta label="Star on GitHub" href={REPO} ext star />
               <CopyInstall />
+              <p className="star-note" aria-hidden>
+                <span>
+                  a star
+                  <br />
+                  really helps
+                </span>
+                <svg viewBox="0 0 96 44" width="96" height="44">
+                  <path d="M20 3C19 22 36 33 90 34M90 34l-8.5-6.5M90 34l-8.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </p>
             </motion.div>
             <motion.p className="byline" {...enter(4)}>
               Designed and built by{" "}
@@ -1135,7 +1152,7 @@ export function App() {
             </h2>
             <p>One package, one stylesheet, and your nav has a material.</p>
             <div className="actions">
-              <Cta label="Star on GitHub" href={REPO} ext />
+              <Cta label="Star on GitHub" href={REPO} ext star />
               <CopyInstall />
             </div>
           </div>

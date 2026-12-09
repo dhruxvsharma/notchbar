@@ -125,7 +125,7 @@ code { font-family: var(--mono); }
 .note--demo { right: calc(100% + 26px); top: 120px; flex-direction: column; align-items: flex-end; text-align: right; transform: rotate(-4deg); }
 .note--demo svg { margin-right: -8px; }
 @media (max-width: 1439px) {
-  .note { display: none; }
+  .note, .hero .star-note { display: none; }
 }
 
 /* ================================================================ buttons */
@@ -223,6 +223,10 @@ code { font-family: var(--mono); }
 }
 .hero-sub { max-width: 46ch; margin-top: 28px; font-size: 20px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
+.hero .actions { position: relative; }
+/* sits in the left margin, outside the column, like the other margin notes */
+.star-note { position: absolute; right: calc(100% + 56px + 22px); top: 50%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin: 0; font-family: var(--hand); font-size: 18px; line-height: 1.05; color: var(--ink-3); text-align: right; white-space: nowrap; transform: translateY(-72%) rotate(-4deg); pointer-events: none; }
+.star-note svg { color: var(--ink-4); margin-right: -72px; }
 .byline { margin-top: 30px; font-size: 14px; color: var(--ink-4); }
 
 .specs { display: grid; grid-template-columns: repeat(4, 1fr); }
