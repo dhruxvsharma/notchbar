@@ -1,15 +1,19 @@
 # notchbar
 
-**A React navbar that hangs from the top of your page.**
+**A liquid glass React navbar that hangs from the top of your page.**
 
-It sits like paper while you read, turns to liquid glass once you scroll, and opens one menu panel that reshapes itself as you move between menus.
+It sits like paper while you read, turns to liquid glass once you scroll, and opens one menu panel that reshapes itself as you move between menus. Works with Next.js, React Router and plain React.
 
 [![npm](https://img.shields.io/npm/v/notchbar?color=e5484d&label=npm)](https://www.npmjs.com/package/notchbar)
+[![downloads](https://img.shields.io/npm/dm/notchbar?color=121214)](https://www.npmjs.com/package/notchbar)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/notchbar?color=121214&label=min%2Bgzip)](https://bundlephobia.com/package/notchbar)
+[![types](https://img.shields.io/npm/types/notchbar?color=121214)](https://www.npmjs.com/package/notchbar)
 [![license](https://img.shields.io/npm/l/notchbar?color=121214)](LICENSE)
+[![stars](https://img.shields.io/github/stars/dhruxvsharma/notchbar?style=flat&color=121214)](https://github.com/dhruxvsharma/notchbar/stargazers)
 
 **[See it live →](https://notchbar-kappa.vercel.app/)**
 
-![notchbar in its glass state with the Product menu open](assets/notchbar-hero.png)
+[![notchbar, a liquid glass React navbar, in its glass state with the Product menu open](assets/notchbar-hero.png)](https://notchbar-kappa.vercel.app/)
 
 ## Why you might like it
 
@@ -187,6 +191,8 @@ npm run demo
 **Dhruv Sharma** · [X](https://x.com/Dhruxvsharma) · [LinkedIn](https://www.linkedin.com/in/dhruxvsharma/) · [Instagram](https://www.instagram.com/dhruxvsharma/) · [GitHub](https://github.com/dhruxvsharma)
 
 If notchbar ends up on your site, I'd love to see it. Tag me on X, or open an issue with a link.
+
+If it saved you some time, a ⭐ on the repo helps other people find it.
 
 ## License
 

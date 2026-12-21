@@ -1,7 +1,7 @@
 {
   "name": "notchbar",
   "version": "0.2.0",
-  "description": "A React navbar shaped like a tab hanging from the top of the page. Paper at the top, liquid glass once you scroll, with menus that morph between sizes.",
+  "description": "A liquid glass React navbar that hangs from the top of the page. Paper at the top, liquid glass once you scroll, with one menu panel that morphs between menus.",
   "license": "MIT",
   "author": {
     "name": "Dhruv Sharma",
@@ -31,7 +31,18 @@
     "framer-motion",
     "animation",
     "nextjs",
-    "react-component"
+    "react-component",
+    "react-navigation",
+    "navigation-bar",
+    "navbar-component",
+    "header-component",
+    "liquid-glass-ui",
+    "glass",
+    "apple-liquid-glass",
+    "menu",
+    "mega-menu-react",
+    "typescript",
+    "nextjs-navbar"
   ],
   "type": "module",
   "sideEffects": [

@@ -3,27 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>notchbar · a React navbar by Dhruv Sharma</title>
-    <meta name="description" content="notchbar is a React navbar by Dhruv Sharma that hangs from the top of the page: paper while you read, liquid glass once you scroll, and one panel that morphs between menus." />
+    <title>notchbar · a liquid glass React navbar by Dhruv Sharma</title>
+    <meta name="description" content="notchbar is an open-source React navbar that hangs from the top of the page: paper while you read, liquid glass once you scroll, and one menu panel that morphs between menus. MIT, TypeScript, Next.js ready." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="Dhruv Sharma" />
-    <meta name="keywords" content="notchbar, React navbar, liquid glass navbar, navigation menu, motion, Dhruv Sharma, dhruxvsharma" />
+    <meta name="keywords" content="notchbar, React navbar, React navbar component, liquid glass navbar, glassmorphism navbar, mega menu, dropdown menu, Next.js navbar, framer motion navbar, Dhruv Sharma, dhruxvsharma" />
     <meta name="theme-color" content="#fbfaf8" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://notchbar-kappa.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://notchbar-kappa.vercel.app/" />
     <meta property="og:site_name" content="notchbar" />
-    <meta property="og:title" content="notchbar · a React navbar by Dhruv Sharma" />
-    <meta property="og:description" content="A navbar that hangs from the top of your page. Paper while you read, liquid glass once you scroll." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="notchbar · a liquid glass React navbar" />
+    <meta property="og:description" content="A navbar that hangs from the top of your page. Paper while you read, liquid glass once you scroll, one menu that morphs. Open source, by Dhruv Sharma." />
     <meta property="og:image" content="https://notchbar-kappa.vercel.app/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="notchbar: a React navbar by Dhruv Sharma that hangs from the top of the page, shown as paper and as liquid glass" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="notchbar: a paper navbar hanging from the top of the page, beside the same navbar in liquid glass with its Product menu open" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://notchbar-kappa.vercel.app/og.png" />
     <meta name="twitter:site" content="@Dhruxvsharma" />
     <meta name="twitter:creator" content="@Dhruxvsharma" />
-    <meta name="twitter:title" content="notchbar · a React navbar by Dhruv Sharma" />
-    <meta name="twitter:description" content="A navbar that hangs from the top of your page. Paper while you read, liquid glass once you scroll." />
+    <meta name="twitter:image:alt" content="notchbar: a paper navbar hanging from the top of the page, beside the same navbar in liquid glass with its Product menu open" />
+    <meta name="twitter:title" content="notchbar · a liquid glass React navbar" />
+    <meta name="twitter:description" content="A navbar that hangs from the top of your page. Paper while you read, liquid glass once you scroll, one menu that morphs." />
     <link rel="author" href="https://github.com/dhruxvsharma" />
     <link rel="me" href="https://github.com/dhruxvsharma" />
     <link rel="me" href="https://x.com/Dhruxvsharma" />
@@ -35,32 +44,67 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareSourceCode",
-        "name": "notchbar",
-        "description": "A React navbar that hangs from the top of the page: paper at rest, liquid glass on scroll, and one panel that morphs between menus.",
-        "url": "https://notchbar-kappa.vercel.app/",
-        "image": "https://notchbar-kappa.vercel.app/og.png",
-        "codeRepository": "https://github.com/dhruxvsharma/notchbar",
-        "programmingLanguage": ["TypeScript", "React"],
-        "license": "https://opensource.org/licenses/MIT",
-        "author": {
-          "@type": "Person",
-          "name": "Dhruv Sharma",
-          "alternateName": "dhruxvsharma",
-          "url": "https://github.com/dhruxvsharma",
-          "sameAs": [
-            "https://github.com/dhruxvsharma",
-            "https://x.com/Dhruxvsharma",
-            "https://www.linkedin.com/in/dhruxvsharma/",
-            "https://www.instagram.com/dhruxvsharma/",
-            "https://www.npmjs.com/~dhruxvsharma"
-          ]
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://notchbar-kappa.vercel.app/#website",
+            "url": "https://notchbar-kappa.vercel.app/",
+            "name": "notchbar",
+            "inLanguage": "en",
+            "author": { "@id": "https://github.com/dhruxvsharma#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://notchbar-kappa.vercel.app/#code",
+            "name": "notchbar",
+            "description": "An open-source React navbar that hangs from the top of the page: paper at rest, liquid glass on scroll, and one panel that morphs between menus.",
+            "url": "https://notchbar-kappa.vercel.app/",
+            "image": "https://notchbar-kappa.vercel.app/og.png",
+            "codeRepository": "https://github.com/dhruxvsharma/notchbar",
+            "downloadUrl": "https://www.npmjs.com/package/notchbar",
+            "programmingLanguage": ["TypeScript", "React"],
+            "runtimePlatform": "React 18+",
+            "version": "0.2.0",
+            "keywords": "React navbar, liquid glass, glassmorphism, mega menu, Next.js, motion",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "author": { "@id": "https://github.com/dhruxvsharma#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://github.com/dhruxvsharma#person",
+            "name": "Dhruv Sharma",
+            "alternateName": "dhruxvsharma",
+            "url": "https://github.com/dhruxvsharma",
+            "sameAs": [
+              "https://github.com/dhruxvsharma",
+              "https://x.com/Dhruxvsharma",
+              "https://www.linkedin.com/in/dhruxvsharma/",
+              "https://www.instagram.com/dhruxvsharma/",
+              "https://www.npmjs.com/~dhruxvsharma"
+            ]
+          }
+        ]
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- What crawlers and no-JS readers see. React replaces this on load. -->
+      <main style="max-width:44rem;margin:6rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.5;color:#121214">
+        <h1>notchbar: a liquid glass React navbar</h1>
+        <p>notchbar is an open-source React navbar that hangs from the top of the page. It sits like paper while you read, turns to liquid glass once you scroll, and opens one menu panel that reshapes itself as you move between menus.</p>
+        <ul>
+          <li>A tab that squashes and stretches as it springs</li>
+          <li>Glass that forms as you scroll, with edges that bend the page in Chromium</li>
+          <li>One menu panel that resizes and slides between menus</li>
+          <li>Keyboard support, a phone menu, and reduced-motion fallbacks</li>
+          <li>Works with Next.js and React Router</li>
+        </ul>
+        <pre><code>npm i notchbar motion</code></pre>
+        <p><a href="https://github.com/dhruxvsharma/notchbar">Source and docs on GitHub</a> · <a href="https://www.npmjs.com/package/notchbar">notchbar on npm</a> · Made by <a href="https://github.com/dhruxvsharma">Dhruv Sharma</a>. MIT licensed.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

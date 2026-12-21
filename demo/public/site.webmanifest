@@ -1,0 +1,14 @@
+{
+  "name": "notchbar · a React navbar",
+  "short_name": "notchbar",
+  "description": "A React navbar that hangs from the top of the page: paper while you read, liquid glass once you scroll.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf8",
+  "theme_color": "#fbfaf8",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
